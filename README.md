@@ -1,113 +1,116 @@
-# Simulacro de incendio FICCT — Segundo Parcial
+# Evacuación y Respuesta ante Incendios — Módulo 236 (FICCT)
 
-Videojuego en primera persona (Unity 6000.4.9f1, URP): suena la alarma en el módulo 236 y hay que rescatar
-a las personas heridas y llegar al punto de encuentro.
+Proyecto de simulación en primera persona desarrollado en **Unity 6 (6000.4.9f1 - URP)** para la evaluación del Segundo Parcial. El jugador asume el rol de brigadista/estudiante dentro del edificio de 4 niveles de la FICCT, debiendo gestionar una emergencia por incendio: activar la alerta, contener focos menores, rescatar a personas atrapadas o desorientadas y conducirlas hasta la zona segura exterior antes de que el humo y las llamas bloqueen las rutas.
 
-## Cómo jugar
+---
 
-- **Desde el editor:** abrir `Assets/_Proyecto/00_Raiz/Escenas/Raiz.unity` y presionar Play.
-- **Ejecutable:** `Build/SimulacroFICCT.exe` (no necesita Unity).
+## Ejecución del Proyecto
 
-| Control | Acción |
-|---|---|
-| WASD / flechas | Moverse |
-| Mouse | Mirar |
-| Shift | Correr |
-| C / Ctrl | Agacharse (menos daño por humo) |
-| E | Interactuar (alarma, herido, extintor, puerta, saltar, ascensor) |
-| Clic izquierdo | Cerrar / abrir la puerta apuntada; mantener para usar el extintor |
-| F | Terminar el simulacro en el punto de encuentro aunque falten heridos |
-| R | Reiniciar (en la pantalla de resultados) |
-| Esc | Soltar el mouse |
+* **Ejecutable independiente (Windows):** Abrir `Build/SimulacroFICCT.exe` (no requiere tener Unity instalado).
+* **Desde Unity Editor:** Abrir la escena principal `Assets/_Proyecto/00_Raiz/Escenas/Raiz.unity` y pulsar **Play**.
 
-## Misiones
+---
 
-1. Activar un pulsador de alarma (si nadie lo hace, suena sola a los 90 s).
-2. Rescatar a las 3 personas heridas (pisos 1, 2 y 4), que se desmayan al empezar el incendio: apuntarlas, **E**, y
-   guiarlas hasta afuera.
-3. Llegar al punto de encuentro (patio, junto al parqueo).
-4. Llamar a los bomberos con **E** desde la computadora del fondo de la biblioteca (planta baja). Si se hace antes del minuto 5:30,
-   el incendio no consume el edificio (`06_Misiones/Scripts/LlamadaBomberos.cs`).
+## Esquema de Controles
 
-Además hay 2 personas desorientadas que no se mueven hasta que el jugador las guía. El panel de misiones indica en qué
-pisos necesitan ayuda y, si es tu piso, se ven con un borde brillante a través de las paredes.
+| Tecla / Entrada | Función en la Simulación |
+| :--- | :--- |
+| `W`, `A`, `S`, `D` / Flechas | Desplazamiento del personaje |
+| `Mouse` | Orientación de cámara |
+| `Shift` / `Bloq Mayús` | Correr / Evacuación rápida |
+| `C` / `Ctrl` | Agacharse (disminuye la inhalación de humo) |
+| `E` | Interactuar (pulsador de alarma, rescatar heridos, guiar desorientados, equipo PC, ascensor, salto) |
+| `Clic Izquierdo` | Abrir/cerrar puertas; mantener presionado para accionar el extintor |
+| `F` | Finalizar simulación en el punto de encuentro (cierre anticipado) |
+| `R` | Reiniciar partida desde la pantalla de evaluación final |
+| `Esc` | Liberar el puntero del ratón |
 
-Hay aulas incendiadas: **cerrar su puerta** impide que el humo pase al pasillo.
+---
 
-El daño por humo se recupera al respirar aire limpio. Las quemaduras y los golpes no: quedan marcados en marrón en la
-barra de vida. A los 3 minutos de la alarma el fuego deja el ascensor fuera de servicio.
+## Dinámica de Objetivos y Reglas del Simulacro
 
-**Éxito:** llegar al punto de encuentro con los 3 heridos fuera. **Fracaso:** quedarse sin vida,
-pasar 5 minutos y medio desde la alarma, o terminar (F) sin todos los heridos. Llamar a los bomberos no es
-obligatorio para ganar: si no se llaman, la pantalla final avisa que el edificio se consumió.
+### Protocolo Principal
+1. **Activación de Alerta:** Accionar cualquiera de los pulsadores de emergencia (de lo contrario, el sistema se dispara automáticamente a los `90 s`).
+2. **Rescate de Personas Heridas:** Localizar a las **3 personas** que quedan inconscientes tras el inicio del siniestro (distribuidas en los niveles **1, 2 y 4**), interactuar con ellas (`E`) y escoltarlas hasta el exterior.
+3. **Evacuación al Punto de Encuentro:** Alcanzar la zona segura ubicada en el patio lateral (junto al área de parqueo).
+4. **Aviso a Bomberos (Opcional):** Utilizar la terminal de computadora ubicada al fondo de la biblioteca (planta baja) presionando `E`. Realizar esta acción antes de los `5:30` evita la pérdida total de la infraestructura (`06_Misiones/Scripts/LlamadaBomberos.cs`).
 
-A los 2 minutos se produce el derrumbe. A los 4 el incendio se descontrola y a los 5:30 todo el edificio está en llamas
-(`04_Incendio/Fuego/Scripts/IncendioTotal.cs`). La pantalla final cuenta como víctimas a quienes quedaron dentro.
+### Mecánicas Críticas y Eventos Temporizados
+* **Personas Desorientadas y Señalización:** Existen **2 personas** que permanecen inmóviles por desorientación hasta recibir guía directa (`E`). El HUD superior izquierdo (*Protocolo de Evacuación*) indica en qué nivel se requiere asistencia y resalta su silueta en el piso actual.
+* **Control de Humo y Salud:** Cerrar las puertas de las aulas incendiadas contiene el avance del humo hacia los pasillos. El daño respiratorio se regenera al salir a zonas ventiladas, mientras que el daño físico por fuego o caídas permanece registrado en la barra de salud.
+* **Cronología del Siniestro:**
+  * `02:00` — Derrumbe estructural que bloquea la salida de emergencia de la galería.
+  * `03:00` — Falla eléctrica por calor que deja fuera de servicio el ascensor.
+  * `04:00` — Propagación descontrolada de las llamas.
+  * `05:30` — Incendio generalizado en todo el bloque (`04_Incendio/Fuego/Scripts/IncendioTotal.cs`).
+* **Criterios de Evaluación:** Se logra el **Éxito** al llegar al punto de encuentro con los 3 heridos a salvo dentro del tiempo límite. El **Fracaso** ocurre si la salud llega a cero, se superan los `5:30` o se finaliza con `F` dejando personas atrapadas dentro.
 
-## Salidas
+---
 
-- Puerta principal (frente del hall).
-- Salida de emergencia por el hall/galería (queda bloqueada por un derrumbe a los 2 minutos).
-- Balcón del piso 1: se puede saltar a planta baja perdiendo vida.
-- Las escaleras conectan todos los pisos. El ascensor funciona, pero un letrero advierte no usarlo en incendio.
+## Rutas de Evacuación del Edificio
 
-## Dónde está cada requerimiento
+* **Acceso Principal:** Salida frontal por el hall de ingreso.
+* **Salida de Emergencia:** Ruta por galería/hall (disponible hasta el derrumbe del minuto `02:00`).
+* **Escaleras Internas:** Conexión vertical segura entre los 4 niveles.
+* **Balcón (Nivel 1):** Vía alternativa de escape hacia planta baja con penalización de salud por caída.
+* **Ascensor:** Operativo únicamente antes del minuto `03:00`; cuenta con advertencia de seguridad para no utilizarse durante incendios.
 
-Todas las rutas son relativas a `Assets/_Proyecto/`. En el código, buscar la etiqueta `[REQ` para saltar a cada punto.
+---
 
-### 1. Ambiente FICCT
+## Mapa de Implementación Técnica (`Assets/_Proyecto/`)
 
-| Punto | Ubicación |
-|---|---|
-| Edificio, patio, límites y colisionadores | escena `02_Edificio/Escenas/Edificio.unity` |
-| Salto desde el balcón | `05_Personajes/Jugador/Scripts/SaltoBalcon.cs` |
+Cada módulo del proyecto organiza sus escenas, materiales y scripts de forma independiente (identificados en código mediante etiquetas `[REQ`):
 
-### 2. Personas con NavMesh
+### 1. Entorno Arquitectónico (FICCT)
+| Requerimiento | Archivo / Ubicación |
+| :--- | :--- |
+| Modelado de 4 niveles, aulas, laboratorio, patio y colisiones | `02_Edificio/Escenas/Edificio.unity` |
+| Mecánica de salto desde el balcón del primer piso | `05_Personajes/Jugador/Scripts/SaltoBalcon.cs` |
 
-| Punto | Ubicación |
-|---|---|
-| Construcción de la NavMesh | `05_Personajes/Personas/Scripts/MallaNavegacion.cs` → `Construir()` |
-| 20+ personas repartidas por piso | `05_Personajes/Personas/Scripts/GestorPersonas.cs` → `Crear()`, campo `personasPorPiso` |
-| Actividad antes de la alarma | `05_Personajes/Personas/Scripts/Persona.cs` → `Update()` (rondas) |
-| Evacuación al punto de encuentro | `Persona.cs` → `Alarmar()`, `Evacuar()`, `IrAlPunto()` |
-| Velocidades y rutas distintas | `GestorPersonas.cs` → `CrearPersona()`; `Persona.cs` → `porLaPrincipal` |
-| Persona desorientada | `GestorPersonas.cs` → campo `desorientadas`; `Persona.cs` → `Interactuar()` |
+### 2. Navegación y Comportamiento de Agentes (`NavMesh`)
+| Requerimiento | Archivo / Ubicación |
+| :--- | :--- |
+| Generación en tiempo de ejecución de la malla de navegación | `05_Personajes/Personas/Scripts/MallaNavegacion.cs` (`Construir()`) |
+| Distribución de +20 agentes en aulas y pisos | `05_Personajes/Personas/Scripts/GestorPersonas.cs` (`Crear()`, `personasPorPiso`) |
+| Rutinas previas a la alarma | `05_Personajes/Personas/Scripts/Persona.cs` (`Update()`) |
+| Desplazamiento hacia punto de encuentro tras alarma | `Persona.cs` (`Alarmar()`, `Evacuar()`, `IrAlPunto()`) |
+| Variación de velocidades y selección de rutas | `GestorPersonas.cs` (`CrearPersona()`), `Persona.cs` (`porLaPrincipal`) |
+| Agentes desorientados que requieren guía | `GestorPersonas.cs` (`desorientadas`), `Persona.cs` (`Interactuar()`) |
 
-### 3. Misiones y resultados
+### 3. Sistema de Misiones, Rescate y Evaluación
+| Requerimiento | Archivo / Ubicación |
+| :--- | :--- |
+| Ubicación y gestión de personas heridas | `GestorPersonas.cs` (`heridas`) |
+| Animación de desmayo ajustada al entorno sin atravesar mobiliario | `Persona.cs` (`Desmayarse()`), `GestorPersonas.cs` (`LugarParaCaer()`) |
+| Detección por mirada/raycast del jugador | `05_Personajes/Jugador/Scripts/ControladorJugador.cs` (`PersonaApuntada()`) |
+| Interacción de escolta (`E`) | `Persona.cs` (`Interactuar()`), `01_Compartido/Scripts/IInteractuable.cs` |
+| Activación de pulsadores de alarma | `03_Emergencia/Alarma/Scripts/SistemaAlarma.cs` |
+| Control de tiempo, objetivos y condiciones de victoria/derrota | `06_Misiones/Scripts/GestorMisiones.cs` |
+| Resumen estadístico final y reinicio de escena | `07_Interfaz/Resultados/Scripts/PantallaResultados.cs`, `00_Raiz/Scripts/CargadorEscenas.cs` (`Reiniciar()`) |
 
-| Punto | Ubicación |
-|---|---|
-| Personas atrapadas / heridas | `GestorPersonas.cs` → campo `heridas` |
-| Desmayo sin atravesar muebles | `Persona.cs` → `Desmayarse()`; `GestorPersonas.cs` → `LugarParaCaer()` |
-| Apuntar para rescatar | `05_Personajes/Jugador/Scripts/ControladorJugador.cs` → `PersonaApuntada()` |
-| Seguir al jugador con E | `Persona.cs` → `Interactuar()`; interfaz `01_Compartido/Scripts/IInteractuable.cs` |
-| Misión extra: pulsador de alarma | `03_Emergencia/Alarma/Scripts/SistemaAlarma.cs` |
-| Cronómetro, éxito y fracaso | `06_Misiones/Scripts/GestorMisiones.cs` |
-| Pantalla de resultados y reinicio | `07_Interfaz/Resultados/Scripts/PantallaResultados.cs`; `00_Raiz/Scripts/CargadorEscenas.cs` → `Reiniciar()` |
+### 4. Mecánicas de Incendio, Obstáculos y Señalización
+| Requerimiento | Archivo / Ubicación |
+| :--- | :--- |
+| Extintor con Raycast y sistema de partículas | `04_Incendio/Extintor/Scripts/Extintor.cs` (`Update()`), `GestorExtintores.cs` |
+| Diferenciación entre focos extinguibles y fuego mayor | `04_Incendio/Fuego/Scripts/Fuego.cs` (`Rociar()`, `TamGrande`) |
+| Expansión temporal de focos mediante corrutinas | `04_Incendio/Fuego/Scripts/PropagacionFuego.cs` (`Propagar()`, `focos`) |
+| Cálculo de daño por humo según postura (de pie vs. agachado) | `04_Incendio/Humo/Scripts/GestorHumo.cs` (`danoDePie`, `danoAgachado`) |
+| Aislamiento de humo mediante cierre de puertas | `02_Edificio/Scripts/Puerta.cs`, `GestorHumo.cs` (`LlenarAula()`, `Update()`) |
+| Retroalimentación al intentar apagar fuego incontrolable | `Extintor.cs` (`segundosParaRendirse`) |
+| Evasión dinámica entre jugador y agentes seguidores | `Persona.cs` (`ApartarseDelJugador()`) |
+| Señalética identificadora por nivel | `03_Emergencia/Senalizacion/Scripts/Senalizacion.cs` (`LetrerosDePiso()`) |
+| Bloqueo dinámico de ruta con recálculo de `NavMesh` | `04_Incendio/RutaBloqueada/Scripts/RutaBloqueada.cs` (`NavMeshObstacle` con *Carve*) |
+| Regeneración gradual de salud en zonas libres de humo | `05_Personajes/Jugador/Scripts/SaludJugador.cs` (`Update()`) |
+| Falla y bloqueo del ascensor durante el incendio | `04_Incendio/Fuego/Scripts/AveriaAscensor.cs`, `02_Edificio/Scripts/Ascensor.cs` |
+| Resaltado visual de personas por rescatar | `05_Personajes/Personas/Materiales/Resalte.shader`, `GestorPersonas.cs` (`Resaltar()`) |
+| Material reactivo en Shader Graph para salidas | `03_Emergencia/Senalizacion/Shaders/SenalSalida.shadergraph`, `Materiales/SenalSalida.mat` |
+| Cambio de estado visual (normal / emergencia / bloqueada) | `03_Emergencia/Senalizacion/Scripts/Senalizacion.cs` (`Pintar()`, `Estado()`) |
+| Corte de suministro eléctrico e iluminación de emergencia | `03_Emergencia/Iluminacion/Scripts/IluminacionEmergencia.cs` (`Cortar()`) |
 
-### 4. Requerimientos nuevos
+---
 
-| Punto | Ubicación |
-|---|---|
-| 4.1 Extintor (raycast + partículas) | `04_Incendio/Extintor/Scripts/Extintor.cs` → `Update()`; posiciones en `GestorExtintores.cs` |
-| 4.1 Fuegos pequeños y grandes | `04_Incendio/Fuego/Scripts/Fuego.cs` → `Rociar()`, constante `TamGrande` |
-| 4.2 Propagación con corrutina | `04_Incendio/Fuego/Scripts/PropagacionFuego.cs` → `Propagar()`, arreglo `focos` |
-| 4.2 Daño por humo de pie / agachado | `04_Incendio/Humo/Scripts/GestorHumo.cs` → `danoDePie`, `danoAgachado` |
-| 4.2 Puertas que contienen el humo | `02_Edificio/Scripts/Puerta.cs`; `GestorHumo.cs` → `LlenarAula()`, `Update()` |
-| 4.1 Aviso de fuego grande al rociar 2,5 s | `Extintor.cs` → `segundosParaRendirse` |
-| Colisión jugador–personas | `Persona.cs` → `ApartarseDelJugador()` |
-| Letreros de número de piso | `03_Emergencia/Senalizacion/Scripts/Senalizacion.cs` → `LetrerosDePiso()` |
-| 4.3 Ruta bloqueada (NavMeshObstacle con carve) | `04_Incendio/RutaBloqueada/Scripts/RutaBloqueada.cs` |
-| 4.2 Recuperar vida en aire limpio | `05_Personajes/Jugador/Scripts/SaludJugador.cs` → `Update()` |
-| Extra: avería del ascensor por el fuego | `04_Incendio/Fuego/Scripts/AveriaAscensor.cs`; `02_Edificio/Scripts/Ascensor.cs` |
-| Extra: resaltado de personas por rescatar | `05_Personajes/Personas/Materiales/Resalte.shader`; `GestorPersonas.cs` → `Resaltar()` |
-| 4.4 Material Shader Graph | `03_Emergencia/Senalizacion/Shaders/SenalSalida.shadergraph` y `Materiales/SenalSalida.mat` |
-| 4.4 Estados normal / emergencia / bloqueada | `03_Emergencia/Senalizacion/Scripts/Senalizacion.cs` → `Pintar()`, `Estado()` |
-| 4.4 Corte de luces y luces de emergencia | `03_Emergencia/Iluminacion/Scripts/IluminacionEmergencia.cs` → `Cortar()` |
+## Personalización Aplicada en esta Versión
 
-## Cómo modificar
-
-- Cantidades, posiciones y tiempos están como campos al inicio de cada script y se ven en el Inspector
-  del objeto correspondiente en la escena del módulo. **El valor del Inspector manda sobre el del código.**
-- El menú **Proyecto → Simulacro → Montar escenas** vuelve a crear las escenas de los módulos con los valores
-  del código (se pierden los cambios hechos en el Inspector). No toca la escena Edificio.
+* **Identidad Visual Renovada:** Actualización completa de la paleta cromática en los materiales del edificio y vestimenta de personajes (`02_Edificio/Materiales` y `05_Personajes`), acompañada de un ajuste en la iluminación ambiental.
+* **Interfaz de Guía Mejorada:** Rediseño del panel de seguimiento bajo el encabezado *Protocolo de Evacuación* y actualización de controles en pantalla.
+* **Accesibilidad de Movimiento:** Incorporación de soporte dual (`Shift` y `Bloq Mayús`) para facilitar el desplazamiento rápido durante la evacuación.
